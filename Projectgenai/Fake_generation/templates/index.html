@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Generator & Detector</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Deepfake Generator & Detector</h1>
+        
+        <div class="tabs">
+            <button class="tab-btn" onclick="openTab('generate', event)">Generate Deepfake</button>
+            <button class="tab-btn" onclick="openTab('detect', event)">Detect Deepfake</button>
+        </div>
+        
+        <!-- Generation Tab -->
+        <div id="generate" class="tab-content">
+            <h2>Generate Deepfake</h2>
+            <form id="generateForm" enctype="multipart/form-data">
+                <div class="file-inputs">
+                    <div>
+                        <label>Source Face Image:</label>
+                        <input type="file" name="source" accept="image/*" required>
+                    </div>
+                    <div>
+                        <label>Target Image:</label>
+                        <input type="file" name="target" accept="image/*" required>
+                    </div>
+                </div>
+                <button type="submit">Generate Deepfake</button>
+            </form>
+            <div id="generateResult" class="result"></div>
+        </div>
+        
+        <!-- Detection Tab -->
+        <div id="detect" class="tab-content">
+            <h2>Detect Deepfake</h2>
+            <form id="detectForm" enctype="multipart/form-data">
+                <div class="file-inputs">
+                    <div>
+                        <label>Image to Analyze:</label>
+                        <input type="file" name="image" accept="image/*" required>
+                    </div>
+                </div>
+                <button type="submit">Analyze Image</button>
+            </form>
+            <div id="detectResult" class="result"></div>
+        </div>
+    </div>
+
+    <script src="static/script.js"></script>
+</body>
+</html>
+<!-- http://localhost:5000 -->
